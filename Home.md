@@ -19,7 +19,7 @@ Below are the simple scripts that can be executed on individual OVM manager host
 
 
 
-  ./ovm_servercontrol -u admin -p ****** -h localhost -c list./ovm_servercontrol -u admin -p ***** -h localhost -c list | grep -i Server | awk '{print $3}' | sed "s/'//g" | sed 1d > /tmp/Automated/SERVER_LIST.txt; cat /tmp/Automated/SERVER_LIST.txt | cat /tmp/Automated/SERVER_LIST.txt | while read a b; do ./ovm_servercontrol -u admin -p ****** -h localhost -s $a -c info; done | grep Name | awk '{print $3}'| sed "s/'//g" > /tmp/Automated/SERVER_LIST.txt; cat /tmp/Automated/SERVER_LIST.txt | while read in; do ./ovm_vmcontrol  -u admin -p ****** -h localhost -v "$in" -c info; done | egrep -i "Virtual Machine|ID|Status|Memory|Uptime|Server|Pool|HA Mode|VCPU|Type|OS" | sed "s/'//g" > /tmp/Automated/Virtualmachines_DETAILS.txt
+      ./ovm_servercontrol -u admin -p ****** -h localhost -c list./ovm_servercontrol -u admin -p ***** -h localhost -c list | grep -i Server | awk '{print $3}' | sed "s/'//g" | sed 1d > /tmp/Automated/SERVER_LIST.txt; cat /tmp/Automated/SERVER_LIST.txt | cat /tmp/Automated/SERVER_LIST.txt | while read a b; do ./ovm_servercontrol -u admin -p ****** -h localhost -s $a -c info; done | grep Name | awk '{print $3}'| sed "s/'//g" > /tmp/Automated/SERVER_LIST.txt; cat /tmp/Automated/SERVER_LIST.txt | while read in; do ./ovm_vmcontrol  -u admin -p ****** -h localhost -v "$in" -c info; done | egrep -i "Virtual Machine|ID|Status|Memory|Uptime|Server|Pool|HA Mode|VCPU|Type|OS" | sed "s/'//g" > /tmp/Automated/Virtualmachines_DETAILS.txt
 
 
 This script dumps the details of the VMs, it's state, memory allocated etc to a text file called Virtualmachines_DETAILS.txt.
