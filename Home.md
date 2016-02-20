@@ -52,4 +52,16 @@ Now below is the script that reformats the detailed dumped imto file Virtualmach
      } | column -t -s "$(printf '%b' '\t')"
 
 
+This will generate a csv file in the below format.
 
+    [root@ovmm329 ~]# ./inventory.sh 
+    Virtual Machine  ID                                Status   Memory  Uptime         Server           Pool         HA Mode    VCPU  Type     OS
+    OL6U5            0004fb00000600003da8ce6948c441bb  Running  65536   17835 Minutes  MyOVS1.vmorld.com  HA-POOL      false    16    Xen PVM  Oracle Linux 6
+    OL6U6            0004fb00000600003da8ce6948c441bc  Running  65536   17565 Minutes  MyOVS2.vmorld.com  NON-HA-POOL  false    16    Xen PVM  Oracle Linux 6
+    OL6U7            0004fb00000600003da8ce6948c441bd  Running  65536   17835 Minutes  MyOVS1.vmorld.com  HA-POOL      false    16    Xen PVM  Oracle Linux 6
+    OL6U6            0004fb00000600003da8ce6948c441bc  Running  65536   17565 Minutes  MyOVS2.vmorld.com  NON-HA-POOL  false    16    Xen PVM  Oracle Linux 6
+    OL6U7            0004fb00000600003da8ce6948c441bd  Running  65536   17835 Minutes  MyOVS1.vmorld.com  HA-POOL      false    16    Xen PVM  Oracle Linux 6
+
+Hope this will help you in some or other way. We are working on some other script to generate the storage space allocated to each VM. Will keep this wiki updated.
+
+-Darshan
