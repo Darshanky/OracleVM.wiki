@@ -26,7 +26,9 @@ This script dumps the details of the VMs, it's state, memory allocated etc to a 
 
 Now below is the script that reformats the detailed dumped imto file Virtualmachines_DETAILS.txt and you can redirect that output to csv file.
 
-`./invgen.sh
+
+***
+./invgen.sh
 !/bin/bash
 {
 awk -F: 'BEGIN{ sl="Virtual Machine"}
@@ -50,5 +52,5 @@ awk -F: 'BEGIN { sl="Virtual Machine"}
 echo
 } | column -t -s "$(printf '%b' '\t')"
 
-`
+
 
