@@ -27,30 +27,29 @@ This script dumps the details of the VMs, it's state, memory allocated etc to a 
 Now below is the script that reformats the detailed dumped imto file Virtualmachines_DETAILS.txt and you can redirect that output to csv file.
 
 
-***
-./invgen.sh
-!/bin/bash
-{
-awk -F: 'BEGIN{ sl="Virtual Machine"}
-         $1~sl && head == 1 { head=0; exit 0}
-         $1~sl && head == 0 { head=1; }
-         head == 1 {
-             gsub(/^[ \t]+/,"",$1);   # remove leading  spaces
-             gsub(/[ \t]+$/,"",$1);   # remove trailing spaces
-             printf( "%s\t", $1)
-         }
-         ' /tmp/Automated/Virtualmachines_DETAILS.txt
-#echo
-awk -F: 'BEGIN { sl="Virtual Machine"}
-         $1~sl { printf( "%s\n", "") }
-         {
-             gsub(/^[ \t]+/,"",$2);   # remove leading  spaces
-             gsub(/[ \t]+$/,"",$2);   # remove trailing spaces
-             printf( "%s\t", $2)
-         }
-         ' /tmp/Automated/Virtualmachines_DETAILS.txt
-echo
-} | column -t -s "$(printf '%b' '\t')"
+     ./invgen.sh
+     !/bin/bash
+     {
+     awk -F: 'BEGIN{ sl="Virtual Machine"}
+              $1~sl && head == 1 { head=0; exit 0}
+              $1~sl && head == 0 { head=1; }
+              head == 1 {
+                  gsub(/^[ \t]+/,"",$1);   # remove leading  spaces
+                  gsub(/[ \t]+$/,"",$1);   # remove trailing spaces
+                  printf( "%s\t", $1)
+              }
+              ' /tmp/Automated/Virtualmachines_DETAILS.txt
+     #echo
+     awk -F: 'BEGIN { sl="Virtual Machine"}
+              $1~sl { printf( "%s\n", "") }
+              {
+                  gsub(/^[ \t]+/,"",$2);   # remove leading  spaces
+                  gsub(/[ \t]+$/,"",$2);   # remove trailing spaces
+                  printf( "%s\t", $2)
+              }
+              ' /tmp/Automated/Virtualmachines_DETAILS.txt
+     echo
+     } | column -t -s "$(printf '%b' '\t')"
 
 
 
